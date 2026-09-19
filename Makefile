@@ -1,3 +1,6 @@
+test-lvs:
+	uv run pytest tests/gflvs/ -v
+
 install:
 	uv sync --extra docs --extra dev
 

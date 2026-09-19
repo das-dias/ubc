@@ -1,0 +1,15 @@
+name: Test LVS with gflvs
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test-lvs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - name: Install gflvs
+        run: uv pip install gflvs
+      - name: Run LVS tests
+        run: uv run pytest tests/gflvs/ -v
